@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
 <link rel="icon" href="data:,"/>
 <title>El Palomo: Mensajero</title>
@@ -14,12 +14,12 @@
     --paper:#FFF8E6; --red:#E94E3C;
   }
   *{box-sizing:border-box}
-  html,body{height:100%}
-  body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:#0E2A47;color:var(--ink);overflow:hidden}
+  html,body{height:100%;width:100%;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-overflow-scrolling:auto}
+  body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:#0E2A47;color:var(--ink);overflow:hidden;position:fixed;inset:0}
   button{min-height:48px}
-  .app{height:100dvh;display:flex;flex-direction:column;background:#0E2A47}
+  .app{height:100dvh;height:100vh;width:100vw;width:100%;display:flex;flex-direction:column;background:#0E2A47;overflow:hidden;touch-action:none}
   /* HUD */
-  .hud{background:#13233A;color:#fff;padding:10px 14px calc(8px);display:flex;flex-direction:column;gap:8px;z-index:5}
+  .hud{background:#13233A;color:#fff;padding:10px 14px calc(8px);display:flex;flex-direction:column;gap:8px;z-index:10;position:relative;touch-action:none}
   .hud-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-family:"Fredoka";font-weight:700;font-size:15px;letter-spacing:.02em;white-space:nowrap}
   .pill b{color:var(--gold);font-size:17px}
@@ -32,10 +32,12 @@
   .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#FFC928,#FF7A1A);border-radius:999px;transition:width .2s linear;position:relative}
   .progress-label{font-family:"Fredoka";font-weight:700;font-size:13px;color:#fff;min-width:118px;text-align:right}
   /* Stage */
-  .stage{position:relative;flex:1;min-height:0;background:#79C7E8;overflow:hidden}
+  .stage{position:relative;flex:1;min-height:0;background:#79C7E8;overflow:hidden;touch-action:none;width:100%}
   canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
-  .toast{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.8) rotate(-4deg);background:#fff;color:#13233A;font-family:"Fredoka";font-weight:700;font-size:clamp(22px,5vw,34px);padding:10px 18px;border-radius:18px;border:3px solid #13233A;box-shadow:0 6px 0 #13233A;opacity:0;pointer-events:none;transition:all .18s;z-index:4;white-space:nowrap}
-  .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+  /* Bocadillo del Palomo: se posiciona por JS justo encima de él (left/top inline), con contraste alto */
+  .toast{position:absolute;left:120px;top:120px;transform:translate(-50%,-100%) scale(.8) rotate(-3deg);background:#fff;color:#13233A;font-family:"Fredoka";font-weight:700;font-size:clamp(18px,4.2vw,26px);padding:8px 14px;border-radius:16px;border:3px solid #13233A;box-shadow:0 5px 0 #13233A,0 8px 22px rgba(19,35,58,.35);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7;white-space:nowrap}
+  .toast:after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#13233A;border-bottom:0}
+  .toast.show{opacity:1;transform:translate(-50%,-100%) scale(1) rotate(-3deg)}
   .toast small{display:block;font-family:"Nunito";font-size:13px;font-weight:900;text-align:center;color:#E67E00}
   /* Poder activo */
   .power-badge{position:absolute;top:10px;left:10px;z-index:5;background:#13233A;color:#fff;border:2.5px solid #fff;border-radius:16px;padding:8px 12px 9px;min-width:172px;box-shadow:0 4px 0 rgba(19,35,58,.45);display:none}
@@ -48,7 +50,7 @@
   .power-badge.slow .p-fill{background:#7ED6FF}.power-badge.shield .p-fill{background:#7BE3A8}
   .power-badge .p-time{font-family:"Fredoka";font-weight:700;font-size:12px;color:var(--gold);margin-top:4px}
   /* Anuncio de poder */
-  .power-banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scale(.7) rotate(-3deg);background:var(--gold);color:#13233A;border:3.5px solid #13233A;border-radius:20px;box-shadow:0 7px 0 #13233A;padding:12px 22px;text-align:center;opacity:0;pointer-events:none;transition:all .18s;z-index:5;max-width:92%}
+  .power-banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scale(.7) rotate(-3deg);background:var(--gold);color:#13233A;border:3.5px solid #13233A;border-radius:20px;box-shadow:0 7px 0 #13233A;padding:12px 22px;text-align:center;opacity:0;pointer-events:none;transition:all .18s;z-index:7;max-width:92%}
   .power-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
   .power-banner strong{display:block;font-family:"Fredoka";font-weight:700;font-size:clamp(24px,6vw,38px);line-height:1;white-space:nowrap}
   .power-banner small{display:block;font-family:"Nunito";font-weight:900;font-size:13.5px;margin-top:5px;color:#5A3B00}
@@ -94,7 +96,8 @@
   .stat label{font-size:12px;font-weight:900;color:#5A708A;letter-spacing:.04em}
   .phrase{font-family:"Fredoka";font-weight:700;font-size:clamp(20px,5vw,28px);color:#13233A;margin:6px 0}
   .phrase em{color:#E67E00;font-style:normal}
-  .hintbar{background:#13233A;color:#D6EEFF;text-align:center;font-weight:800;font-size:13px;padding:9px 12px;padding-bottom:max(9px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+  .hintbar{background:#13233A;color:#D6EEFF;text-align:center;font-weight:800;font-size:13px;padding:9px 12px;padding-bottom:max(9px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));transition:opacity .35s ease,transform .35s ease,max-height .35s ease,padding .35s ease;max-height:60px;overflow:hidden;touch-action:none}
+  .hintbar.is-hidden{opacity:0;pointer-events:none;transform:translateY(6px);max-height:0;padding-top:0;padding-bottom:0}
   .hintbar b{color:var(--gold)}
   @media (max-width:560px){
     .progress-label{display:none}
@@ -283,7 +286,7 @@
       </div>
     </section>
   </main>
-  <footer class="hintbar">Toca la pantalla, haz clic o pulsa <b>Espacio</b> para aletear · Si no aleteas, bajas · Los <b>gorros dan poderes</b> 🎩 · <b>El pan no es opcional</b> 🍞</footer>
+  <footer class="hintbar" id="hintbar">Toca la pantalla, haz clic o pulsa <b>Espacio</b> para aletear · Si no aleteas, bajas · Los <b>gorros dan poderes</b> 🎩 · <b>El pan no es opcional</b> 🍞</footer>
 </div>
 
 <script>
@@ -297,6 +300,8 @@ var toast=document.getElementById('toast');
 var sStart=document.getElementById('screenStart'), sCrash=document.getElementById('screenCrash'), sWin=document.getElementById('screenWin');
 var powerBadge=document.getElementById('powerBadge'), powerIcon=document.getElementById('powerIcon'), powerName=document.getElementById('powerName'), powerSub=document.getElementById('powerSub'), powerFill=document.getElementById('powerFill'), powerTime=document.getElementById('powerTime');
 var powerBanner=document.getElementById('powerBanner'), powerBannerTitle=document.getElementById('powerBannerTitle'), powerBannerSub=document.getElementById('powerBannerSub');
+var hintbar=document.getElementById('hintbar');
+function setHintbar(visible){ if(hintbar) hintbar.classList.toggle('is-hidden', !visible); }
 
 var W=0,H=0,DPR=1;
 function resize(){
@@ -325,7 +330,7 @@ function beep(freq,dur,type,vol){
 var TOTAL_PX=9200; // ~1000 m
 var state='start'; // start | playing | crash | win
 var scroll=0, speed=0, frame=0;
-var player={x:120,y:200,vy:0,r:24,tilt:0,tiltVel:0,thrust:0,flapT:9,squash:0,squashVel:0};
+var player={x:120,y:200,vy:0,r:24,hitR:17,tilt:0,tiltVel:0,thrust:0,flapT:9,squash:0,squashVel:0}; // hitR: círculo interior justo (~70% de r, centrado en el cuerpo, sin alas ni gorro)
 var obstacles=[], crumbs=[], particles=[], floaters=[], hats=[], smokes=[];
 var crumbsGot=0, nextObstacleAt=600, nextCrumbAt=350, toastTimer=0;
 var crashReason='chimenea';
@@ -379,6 +384,7 @@ function reset(){
 function startGame(){
   resize(); reset(); state='playing';
   sStart.classList.add('hidden'); sCrash.classList.add('hidden'); sWin.classList.add('hidden');
+  setHintbar(false); // la ayuda se desvanece al empezar el vuelo
   flap();
 }
 function flap(){
@@ -390,7 +396,11 @@ function flap(){
   beep(520,0.06,'triangle',0.04);
 }
 function showToast(){
-  toast.classList.add('show'); toastTimer=95;
+  // Bocadillo justo encima del Palomo, sin tapar migas ni obstáculos, y breve
+  var bx=Math.max(86, Math.min(W-86, player.x+10));
+  var by=Math.max(64, player.y-58);
+  toast.style.left=bx+'px'; toast.style.top=by+'px';
+  toast.classList.add('show'); toastTimer=58; // ~1 s en pantalla (antes 95)
 }
 /* ---------- Poderes de los gorros ---------- */
 function showPowerBanner(hat){
@@ -463,7 +473,7 @@ function endCrash(reason){
   document.getElementById('crashText').textContent=msg[1];
   document.getElementById('crashMeters').textContent=Math.floor(scroll/TOTAL_PX*1000)+' m';
   document.getElementById('crashCrumbs').textContent=crumbsGot+' 🍞';
-  setTimeout(function(){ sCrash.classList.remove('hidden'); },450);
+  setTimeout(function(){ sCrash.classList.remove('hidden'); setHintbar(true); },450);
 }
 function endWin(){
   state='win';
@@ -478,7 +488,7 @@ function endWin(){
   }
   powerBadge.classList.remove('show');
   updateHUD();
-  setTimeout(function(){ sWin.classList.remove('hidden'); },350);
+  setTimeout(function(){ sWin.classList.remove('hidden'); setHintbar(true); },350);
 }
 
 /* ---------- Generación ---------- */
@@ -853,10 +863,8 @@ function drawBackground(){
     ctx.beginPath(); ctx.moveTo(bx-28,by); ctx.lineTo(bx+28,by); ctx.lineTo(bx+18,by+10); ctx.lineTo(bx-18,by+10); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle='#FFF3D6'; ctx.fillRect(bx-2,by-22,4,22);
     ctx.beginPath(); ctx.moveTo(bx+3,by-22); ctx.lineTo(bx+3,by-4); ctx.lineTo(bx+18,by-4); ctx.closePath(); ctx.fill(); ctx.stroke();
-    if(progress>0.38){
-      ctx.fillStyle='rgba(19,35,58,0.85)'; ctx.font='700 13px Fredoka, sans-serif'; ctx.textAlign='center';
-      ctx.fillText('LA CIUDAD YA SE VE…', W/2, gy-52);
-    }
+    /* «LA CIUDAD YA SE VE…» ya no se dibuja aquí (quedaba a media altura tras los edificios):
+       se dibuja en la capa 5 de notificaciones, como banner flotante superior. Ver loop(). */
   } else {
     // CIUDAD lejana (parallax)
     ctx.fillStyle='rgba(90,120,150,0.45)';
@@ -955,15 +963,26 @@ function drawObstacle(o){
     ctx.beginPath(); ctx.moveTo(gx-13,gtop-4); ctx.quadraticCurveTo(gx-24,gtop-16,gx-16,gtop-26+Math.sin(frame*0.045)*3+Math.sin(frame*0.013)*1.6); ctx.stroke();
     ctx.fillStyle='#FFD23F'; ctx.beginPath(); ctx.arc(gx+7,gtop-25,1.8,0,Math.PI*2); ctx.arc(gx+13,gtop-25,1.8,0,Math.PI*2); ctx.fill();
   } else if(o.type==='cable'){
-    // Poste + cable colgando
-    ctx.fillStyle='#7A4A21'; ctx.strokeStyle='#13233A'; ctx.lineWidth=2;
-    ctx.fillRect(o.x+o.w-8, o.cy+8, 9, groundY()-(o.cy+8)); ctx.strokeRect(o.x+o.w-8, o.cy+8, 9, groundY()-(o.cy+8));
-    ctx.strokeStyle='#13233A'; ctx.lineWidth=4; ctx.lineCap='round';
-    ctx.beginPath(); ctx.moveTo(o.x-70,o.cy-16); ctx.quadraticCurveTo(o.x+o.w/2, o.cy+26, o.x+o.w+4, o.cy+2); ctx.stroke();
-    ctx.lineWidth=2; ctx.strokeStyle='rgba(19,35,58,0.55)';
-    ctx.beginPath(); ctx.moveTo(o.x-70,o.cy-30); ctx.quadraticCurveTo(o.x+o.w/2, o.cy+8, o.x+o.w+4, o.cy-12); ctx.stroke();
+    // Poste + cables bien visibles: trazo 3.5–4 px en #1a1a1a y aisladores claros en la cruceta
+    var postX=o.x+o.w-8, postTop=o.cy+2;
+    ctx.fillStyle='#6B4423'; ctx.strokeStyle='#1a1a1a'; ctx.lineWidth=2;
+    ctx.fillRect(postX, postTop, 10, groundY()-postTop); ctx.strokeRect(postX, postTop, 10, groundY()-postTop);
+    // Cruceta horizontal del poste
+    ctx.fillStyle='#6B4423'; ctx.fillRect(postX-26, o.cy-2, 62, 7); ctx.strokeRect(postX-26, o.cy-2, 62, 7);
+    // Cables: dos tendidos gruesos y oscuros, legibles desde lejos contra el cielo
+    ctx.strokeStyle='#1a1a1a'; ctx.lineWidth=4; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(o.x-70,o.cy-16); ctx.quadraticCurveTo(o.x+o.w/2, o.cy+26, postX+2, o.cy+2); ctx.stroke();
+    ctx.lineWidth=3.5;
+    ctx.beginPath(); ctx.moveTo(o.x-70,o.cy-30); ctx.quadraticCurveTo(o.x+o.w/2, o.cy+8, postX+2, o.cy-12); ctx.stroke();
+    // Aisladores: discos cerámicos claros con borde oscuro donde el cable se apoya en la cruceta
+    for(var ins=0;ins<3;ins++){
+      var ix=postX-18+ins*17, iy=o.cy-6;
+      ctx.fillStyle='#FFFDF6'; ctx.strokeStyle='#1a1a1a'; ctx.lineWidth=1.8;
+      ctx.beginPath(); ctx.ellipse(ix,iy,5,7,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ix-5,iy-2); ctx.lineTo(ix+5,iy-2); ctx.moveTo(ix-5,iy+2); ctx.lineTo(ix+5,iy+2); ctx.stroke();
+    }
     // Pajarito sentado en el cable (decorativo, lejos de la zona de choque)
-    ctx.fillStyle='#5AA9D6'; ctx.beginPath(); ctx.arc(o.x+o.w-38,o.cy+8,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#5AA9D6'; ctx.beginPath(); ctx.arc(o.x+o.w-58,o.cy+6,6,0,Math.PI*2); ctx.fill();
   } else if(o.type==='tormenta'){
     ctx.fillStyle='#4A5A70';
     ctx.save(); ctx.translate(o.x+o.w/2,o.y);
@@ -989,7 +1008,7 @@ function obstacleBox(o){
   if(o.type==='chimenea') return {x:o.x+4,y:groundY()-o.bh-34,w:o.w-8,h:o.bh+34};
   if(o.type==='tejado') return {x:o.x+4,y:groundY()-o.bh-26,w:o.w-8,h:o.bh+26};
   if(o.type==='gato') return {x:o.x+4,y:groundY()-o.bh-46,w:o.w-8,h:o.bh+46};
-  if(o.type==='cable') return {x:o.x,y:o.cy-4,w:o.w,h:30};
+  if(o.type==='cable') return {x:o.x,y:o.cy-7,w:o.w,h:36}; // acorde al cable visible de 3.5–4 px y su catenaria
   return {x:o.x+8,y:o.y-24,w:o.w-6,h:66}; // tormenta
 }
 function circleHitsBox(cx,cy,r,b){
@@ -1093,17 +1112,17 @@ function loop(nowMs){
       }
       if(c.x<-40||c.taken) crumbs.splice(i,1);
     }
-    // Choques (el escudo aguanta uno)
+    // Choques (el escudo aguanta uno) — hitbox justa: círculo interior hitR (~70%), sin alas ni gorro
     var gy=groundY(), prog=scroll/TOTAL_PX;
     var hasShield = activePower && activePower.kind==='shield';
-    if(player.y+player.r> (prog<0.52? gy-22: gy+4)){
+    if(player.y+player.hitR> (prog<0.52? gy-22: gy+4)){
       var rsn=prog<0.52?'mar':'suelo';
       if(hasShield && invulnTimer<=0) shieldSave(rsn,-1); else if(invulnTimer<=0) endCrash(rsn);
-      else { player.y=(prog<0.52? gy-22: gy+4)-player.r; player.vy=-4; }
+      else { player.y=(prog<0.52? gy-22: gy+4)-player.hitR; player.vy=-4; }
     } else if(player.y<26){ player.y=26; player.vy=Math.max(player.vy,0.6); }
     else if(invulnTimer<=0) {
       for(i=0;i<obstacles.length;i++){
-        if(circleHitsBox(player.x,player.y,player.r-4,obstacleBox(obstacles[i]))){
+        if(circleHitsBox(player.x,player.y,player.hitR,obstacleBox(obstacles[i]))){
           if(hasShield) shieldSave(obstacles[i].type,i); else endCrash(obstacles[i].type);
           break;
         }
@@ -1125,12 +1144,13 @@ function loop(nowMs){
 
   ctx.save();
   if(shake>0.02 && !REDUCED) ctx.translate((Math.random()-0.5)*5*shake, (Math.random()-0.5)*4*shake);
+  /* ORDEN DE RENDER (capas): 1 fondo lejano + 2 escenario medio (drawBackground)
+     → 3 capa de juego activa → 4 HUD DOM (header/badge, z-index sobre el canvas)
+     → 5 textos y notificaciones (al final de este bloque) */
   drawBackground();
-  // Tiempo lento activo: velo azulado sobre el mundo
+  // Tiempo lento activo: velo azulado sobre el mundo (su etiqueta va en la capa 5)
   if(state==='playing' && activePower && activePower.kind==='slow'){
     ctx.fillStyle='rgba(90,160,255,0.14)'; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='rgba(19,35,58,0.85)'; ctx.font='700 12.5px Fredoka, sans-serif'; ctx.textAlign='right';
-    ctx.fillText('⏰ TIEMPO LENTO', W-12, 24);
   }
   var j;
   for(j=0;j<crumbs.length;j++) drawCrumb(crumbs[j]);
@@ -1168,6 +1188,25 @@ function loop(nowMs){
     if(f.life<=0) floaters.splice(j,1);
   }
 
+  /* ===== CAPA 5: textos y notificaciones de eventos (siempre encima del juego) ===== */
+  if(state==='playing' && activePower && activePower.kind==='slow'){
+    ctx.fillStyle='rgba(19,35,58,0.85)'; ctx.font='700 12.5px Fredoka, sans-serif'; ctx.textAlign='right';
+    ctx.fillText('⏰ TIEMPO LENTO', W-12, 24);
+  }
+  // Banner flotante superior: «LA CIUDAD YA SE VE…» en zona despejada, sin tapar obstáculos
+  if(state==='playing' && scroll/TOTAL_PX>0.38 && scroll/TOTAL_PX<0.52){
+    var cbTxt='LA CIUDAD YA SE VE…';
+    ctx.font='700 14px Fredoka, sans-serif'; ctx.textAlign='center';
+    var cbW=ctx.measureText(cbTxt).width+34, cbH=34, cbX=(W-cbW)/2, cbY=14;
+    ctx.save();
+    ctx.shadowColor='rgba(19,35,58,0.35)'; ctx.shadowBlur=10; ctx.shadowOffsetY=3;
+    ctx.fillStyle='rgba(255,253,246,0.96)';
+    roundRect(cbX,cbY,cbW,cbH,17); ctx.fill();
+    ctx.shadowColor='transparent';
+    ctx.strokeStyle='#13233A'; ctx.lineWidth=2.5; roundRect(cbX,cbY,cbW,cbH,17); ctx.stroke();
+    ctx.fillStyle='#13233A'; ctx.fillText(cbTxt, W/2, cbY+22);
+    ctx.restore();
+  }
   // Aviso al empezar a jugar
   if(state==='playing' && scroll<420){
     ctx.fillStyle='rgba(19,35,58,0.88)';
@@ -1197,7 +1236,7 @@ document.getElementById('btnRetry').addEventListener('click',startGame);
 document.getElementById('btnAgain').addEventListener('click',startGame);
 document.getElementById('btnHome').addEventListener('click',function(){
   sWin.classList.add('hidden'); sCrash.classList.add('hidden'); sStart.classList.remove('hidden');
-  state='start'; reset();
+  state='start'; reset(); setHintbar(true);
 });
 })();
 </script>
